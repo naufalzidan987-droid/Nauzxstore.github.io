@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nauzx Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:"Rajdhani",sans-serif;
+    background:linear-gradient(135deg,#000,#0a0a0a,#001f2f);
+    color:#fff;
+}
+
+/* PAGE */
+.page{
+    display:none;
+    padding:30px 20px;
+    animation:fade 0.6s ease;
+}
+@keyframes fade{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* HOME CENTER FIX */
+#homePage{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* CARD */
+.card-box{
+    width:90%;
+    max-width:420px;
+    margin:auto;
+    background:rgba(0,0,0,0.6);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,255,255,0.4);
+}
+
+/* LOGO */
+.logo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    box-shadow:0 0 25px cyan;
+}
+
+/* VIDEO */
+.order-video{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 0 20px #00ffff;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border-radius:12px;
+    font-weight:bold;
+    text-decoration:none;
+    background:linear-gradient(45deg,#00ffff,#0077ff);
+    color:black;
+    transition:0.3s;
+    cursor:pointer;
+}
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00ffff;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border-radius:10px;
+    border:none;
+}
+
+/* LOADING */
+#loadingPage{
+    display:none;
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:#000;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+.loading-bar{
+    width:70%;
+    height:10px;
+    background:#333;
+    margin-top:20px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.loading-fill{
+    width:0%;
+    height:100%;
+    background:#00ffff;
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND AUDIO -->
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/5dyqi2.mp3" type="audio/mp3">
+</audio>
+
+<!-- HOME -->
+<div id="homePage" class="page">
+    <div class="card-box">
+
+        <!-- LOGO ATAS -->
+        <img src="https://files.catbox.moe/slu8ty.jpg" class="logo">
+
+        <h2 style="font-family:Orbitron;margin-bottom:20px;">NAUZX STORE</h2>
+
+        <div class="btn" onclick="goLogin()">LOGIN</div>
+
+    </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="page">
+    <div class="card-box">
+        <h2 style="font-family:Orbitron;">LOGIN</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <div class="btn" onclick="startSystem()">MASUK</div>
+        <p id="error" style="color:red;"></p>
+    </div>
+</div>
+
+<!-- LOADING -->
+<div id="loadingPage">
+    <h2 style="font-family:Orbitron;">Loading...</h2>
+    <div class="loading-bar">
+        <div class="loading-fill" id="loadingFill"></div>
+    </div>
+</div>
+
+<!-- AUTO ORDER -->
+<div id="autoOrderPage" class="page">
+    <div class="card-box">
+
+        <img src="https://files.catbox.moe/slu8ty.jpg" class="logo">
+
+        <video class="order-video" autoplay loop controls>
+            <source src="https://files.catbox.moe/r0n1ix.mp4" type="video/mp4">
+        </video>
+
+        <h3 style="font-family:Orbitron;margin-bottom:15px;">AUTO ORDER MENU</h3>
+
+        <a href="https://wa.me/6288212837363?text=Order%20Panel%20Murah" class="btn">Panel Murah</a>
+        <a href="https://wa.me/6288212837363?text=Order%20Apk%20QR%20Tanpa%20KTP" class="btn">Apk QR Tanpa KTP</a>
+        <a href="https://wa.me/6288212837363?text=Order%20Jasa%20Bug" class="btn">Jasa Bug</a>
+        <a href="https://wa.me/6288212837363?text=Order%20Jasa%20Build%20Apk" class="btn">Jasa Build Apk</a>
+        <a href="https://wa.me/6288212837363?text=Order%20Foto%20Profil%20JB" class="btn">Jasa Buat Foto Profil JB</a>
+
+        <a href="https://whatsapp.com/channel/0029Vb6vV453mFXzbgXPm81c" class="btn">
+        Ikuti Saluran Base Bug Apk Bug Free
+        </a>
+
+    </div>
+</div>
+
+<script>
+const LOADING_TIME = 5;
+
+function goLogin(){
+    document.getElementById("homePage").style.display="none";
+    document.getElementById("loginPage").style.display="block";
+}
+
+function startSystem(){
+    let user=document.getElementById("username").value.trim();
+    let pass=document.getElementById("password").value.trim();
+
+    if(user==="Nauzx" && pass==="Store"){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("loadingPage").style.display="flex";
+        startLoading();
+
+        let music=document.getElementById("bgMusic");
+        music.volume=0.5;
+        music.play().catch(()=>{});
+    }else{
+        document.getElementById("error").innerText="Username atau Password salah!";
+    }
+}
+
+function startLoading(){
+    let progress=0;
+    const interval=100;
+    const totalSteps=LOADING_TIME*1000/interval;
+
+    const timer=setInterval(()=>{
+        progress++;
+        document.getElementById("loadingFill").style.width=(progress/totalSteps*100)+"%";
+
+        if(progress>=totalSteps){
+            clearInterval(timer);
+            document.getElementById("loadingPage").style.display="none";
+            document.getElementById("autoOrderPage").style.display="block";
+        }
+    },interval);
+}
+</script>
+
+</body>
+</html>
